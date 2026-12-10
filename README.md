@@ -1,26 +1,27 @@
-## Blogging Website using Flask
+# Blogging website using Flask
 
-RESTful webservice created using Python Flask and SQLite for a Blogging website.
+A Flask application for reading, adding and deleting blog posts. It uses SQLAlchemy to connect to the database selected by `DATABASE_URL`. [Application](app.py)
 
-### Installation Requirements (libraries)
+## Run locally with SQLite
 
-  1. ```pip install Flask```
-  2. ```pip install Flask-SQLAlchemy```
+```sh
+git clone https://github.com/KushalGupta05/blogging-website.git
+cd blogging-website
+python -m venv .venv
+```
 
-### Web Application
+Activate the environment with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS or Linux. Install the two packages needed for this local setup.
 
-<div align='center'>
-<img src = 'templates/website.JPG' height="400px">
-</div>
+```sh
+python -m pip install Flask==3.1.1 Flask-SQLAlchemy==3.1.1
+```
 
-### Steps of Code Execution
+Set the database URL in the same terminal. In PowerShell, use `$env:DATABASE_URL = "sqlite:///local-blog.db"`. On macOS or Linux, use `export DATABASE_URL="sqlite:///local-blog.db"`.
 
-  1. Clone / Download this [repository](https://github.com/nikita9604/Automated-Voice-Controlled-Email-Sender)
-  2. Unzip the downloaded folder
-  3. Open any python editor (Here, [VS Code](https://code.visualstudio.com/) is used)
-  4. Run this [python file](https://github.com/nikita9604/Blogging-Website-using-Flask/blob/main/app.py) and go to the link to execute the application.
+Run `python app.py` and open [the local blog](http://127.0.0.1:5000). The application creates the database tables at startup. [Deployment dependencies](requirements.txt)
 
-### References
+![Blog home page](templates/website.JPG)
 
-https://www.tutorialspoint.com/flask/index.htm
-https://flask-restful.readthedocs.io/en/latest/
+## References
+
+[Original Flask blogging project by Nikita Rath](https://github.com/nikita9604/Blogging-Website-using-Flask) · [MIT license and copyright](LICENSE) · [Flask tutorial](https://www.tutorialspoint.com/flask/index.htm) · [Flask-RESTful documentation](https://flask-restful.readthedocs.io/en/latest/)
