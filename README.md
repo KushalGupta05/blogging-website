@@ -10,10 +10,10 @@ cd blogging-website
 python -m venv .venv
 ```
 
-Activate the environment with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS or Linux. Install the two packages needed for this local setup.
+Activate the environment with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS or Linux. Install Flask and its database integration using the versions pinned for this project.
 
 ```sh
-python -m pip install Flask==3.1.1 Flask-SQLAlchemy==3.1.1
+python -m pip install -c requirements.txt Flask Flask-SQLAlchemy
 ```
 
 Set the database URL in the same terminal. In PowerShell, use `$env:DATABASE_URL = "sqlite:///local-blog.db"`. On macOS or Linux, use `export DATABASE_URL="sqlite:///local-blog.db"`.
